@@ -1,0 +1,65 @@
+{
+  "passed": 8,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [],
+  "retest_needed": false,
+  "checks": [
+    {
+      "criterion": "Customer dan kru dapat dipilih dari login; customer dapat Ganti peran; kru dapat logout",
+      "name": "role-selection-and-customer-switch",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Public preview browser flow at 1280x720 selected Customer, returned via Ganti peran, selected Kru, then logout returned to login."
+    },
+    {
+      "criterion": "Kru melihat alert stok/pesanan baru, order SLA elapsed berjalan, dan badge Prioritas saat terlambat",
+      "name": "crew-alerts-and-sla",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Local browser flow at 1280x800 showed crew-alert-banner, Pesanan customer, Prioritas, and Terlambat/Sisa SLA indicators."
+    },
+    {
+      "criterion": "Kru menekan Sinkronkan POS dan melihat status waktu sinkronisasi",
+      "name": "crew-pos-sync-status",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Clicking crew-pos-sync-button produced visible POS terakhir disinkronkan status."
+    },
+    {
+      "criterion": "Kru memajukan status pesanan",
+      "name": "crew-advances-order-status",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Clicking the first advance-order control produced visible dipindahkan ke confirmation."
+    },
+    {
+      "criterion": "Kru menaikkan dan menurunkan stok menu",
+      "name": "crew-adjusts-menu-stock",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Clicked increase-stock-menu-1 and decrease-stock-menu-1; both actions showed visible Stok Es Kopi Susu Wangsa diperbarui toast."
+    },
+    {
+      "criterion": "Polling/live update tetap tampil dan refresh memperbarui waktu",
+      "name": "crew-live-polling-display",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Crew page showed Live · update otomatis tiap 15 detik and Terakhir timestamp before and after Refresh."
+    },
+    {
+      "criterion": "GET crew orders returns elapsed_minutes, is_overdue, and priority",
+      "name": "test_tscheck_crew_orders.py",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "HTTP GET /api/crew/orders returned 200; returned order contained elapsed_minutes, is_overdue, and priority."
+    },
+    {
+      "criterion": "POST POS sync returns synced status",
+      "name": "test_tscheck_pos_sync.py",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "HTTP POST /api/crew/pos/sync returned 200 with status synced and synced_at."
+    }
+  ]
+}

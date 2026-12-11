@@ -1,0 +1,74 @@
+{
+  "passed": 7,
+  "failed": 1,
+  "bugs": [
+    {
+      "severity": "medium",
+      "criterion": "Pelanggan membuka Bantuan, memilih rating, menulis pesan, mengirim feedback, dan melihat konfirmasi",
+      "evidence": "Public browser flow selected rating-4, filled the feedback textarea, and submitted; API cross-check POST /api/feedback returned HTTP 200 with status received and message 'Feedback kamu sudah diterima. Terima kasih!', but no visible confirmation toast/text was found in the UI. Failure screenshot: /root/.emergent/automation_output/20261107_131424_073/support-submits-feedback-failure.png"
+    }
+  ],
+  "action_items": [
+    "Fix or expose the feedback success confirmation in the frontend after POST /api/feedback succeeds; the backend response is healthy.",
+    "The requested desktop/public-preview flow was exercised at 1280x720; a dedicated 800px check was not added because the matrix requires one browser artifact per UI criterion."
+  ],
+  "retest_needed": true,
+  "checks": [
+    {
+      "criterion": "Pelanggan melihat ringkasan poin, reward berikutnya, voucher aktif, dan akses bantuan di beranda",
+      "name": "home-shows-customer-summary",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Public preview 1280x720 showed 860 points, Gratis 1 Es Kopi Susu, Voucher aktif, Beri feedback, and Bantuan navigation."
+    },
+    {
+      "criterion": "Pelanggan melihat cara mendapatkan poin dan menukar reward di Loyalty",
+      "name": "loyalty-explains-points-and-rewards",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Public preview showed Cara dapat poin, the three earning steps, Tukar reward, and the Tukar control."
+    },
+    {
+      "criterion": "Pelanggan membuka Bantuan, memilih rating, menulis pesan, mengirim feedback, dan melihat konfirmasi",
+      "name": "support-submits-feedback",
+      "lane": "browser",
+      "status": "failed",
+      "evidence": "Rating, message entry, and submit were exercised; expected visible success confirmation was absent. Backend POST /api/feedback returned HTTP 200/status received."
+    },
+    {
+      "criterion": "Pelanggan melihat riwayat aktivitas dan menekan repeat order",
+      "name": "activity-repeats-order-and-shows-summary",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Public preview showed Riwayat terbaru and Pesanan Es Kopi Susu; Pesan lagi opened the order summary and close-order-button returned to activity."
+    },
+    {
+      "criterion": "Pelanggan membagikan referral dan melihat status tersalin",
+      "name": "referral-copies-share-status",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Public preview referral control changed from Bagikan to Tersalin after keyboard activation; profile avatar was also activated."
+    },
+    {
+      "criterion": "Pelanggan melihat ringkasan pesanan tanpa pembayaran nyata",
+      "name": "order-summary-stops-before-payment",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Public preview showed Hampir siap diseruput., Es Kopi Susu Wangsa, Rp28.000, and Prototype berhenti di sini · pembayaran belum tersedia; modal closed successfully."
+    },
+    {
+      "criterion": "Feedback API accepts rating and message",
+      "name": "test_tscheck_feedback.py",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "HTTP POST /api/feedback returned 200 with status received, generated id, and feedback acceptance message."
+    },
+    {
+      "criterion": "Referral API returns shared status",
+      "name": "test_tscheck_referral.py",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "HTTP POST /api/referrals returned 200 with status shared, generated id, and referral message."
+    }
+  ]
+}
